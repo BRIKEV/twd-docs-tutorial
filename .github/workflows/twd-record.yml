@@ -58,7 +58,7 @@ jobs:
 
       - name: Record the tests this branch added
         id: rec
-        uses: BRIKEV/twd-cli/.github/actions/record@ca10b282fdec077c7ad4838ebc5edd6b5768fd4e # v1.14.0
+        uses: BRIKEV/twd-cli/.github/actions/record@7c8787dbdb389a1e0057717db5ca2fd17851736c # v1.15.0
         with:
           changed-since: ${{ github.event.pull_request.base.sha }}
           artifact-name: twd-recording-pr-${{ github.event.pull_request.number }}
