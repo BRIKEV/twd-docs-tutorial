@@ -49,16 +49,10 @@ jobs:
           nohup npm run serve > json-server.log 2>&1 &
           npx wait-on http://localhost:3001/todos
 
-      # The action assumes the app is already served at the url in twd.config.json.
-      # Plain `dev`: a recording does not need coverage instrumentation.
-      - name: Start Vite dev server
-        run: |
-          nohup npm run dev > vite.log 2>&1 &
-          npx wait-on http://localhost:5173
-
+      # Starts and stops the dev server too: see webServer in twd.config.json.
       - name: Record the tests this branch added
         id: rec
-        uses: BRIKEV/twd-cli/.github/actions/record@7c8787dbdb389a1e0057717db5ca2fd17851736c # v1.15.0
+        uses: BRIKEV/twd-cli/.github/actions/record@f706c96b51c506d7322862c8c8658dc4889d53cd # v1.16.0-beta.1
         with:
           changed-since: ${{ github.event.pull_request.base.sha }}
           artifact-name: twd-recording-pr-${{ github.event.pull_request.number }}
