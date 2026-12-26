@@ -52,7 +52,7 @@ jobs:
       # Starts and stops the dev server too: see webServer in twd.config.json.
       - name: Record the tests this branch added
         id: rec
-        uses: BRIKEV/twd-cli/.github/actions/record@f706c96b51c506d7322862c8c8658dc4889d53cd # v1.16.0-beta.1
+        uses: BRIKEV/twd-cli/.github/actions/record@29f6f7076c80bbe5a675f20329d956547967f126 # v1.16.0
         with:
           changed-since: ${{ github.event.pull_request.base.sha }}
           artifact-name: twd-recording-pr-${{ github.event.pull_request.number }}
