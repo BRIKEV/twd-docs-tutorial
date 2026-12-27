@@ -1,5 +1,8 @@
 # TWD + React Router v7 (Data Mode)
 
+> [!NOTE]
+> The [TWD tutorial](https://twd.dev/tutorial/) now uses a new repository, [twd-tutorial](https://github.com/BRIKEV/twd-tutorial). The tags of the old tutorial still work here.
+
 This repo demonstrates React Router v7 in data mode, tested end‑to‑end with TWD (`twd-js`). The app uses route loaders/actions for data, and TWD provides a browser‑native test runner you can use interactively during development or headlessly in CI.
 
 For an overview of React Router data mode, see the [API and mode availability](https://reactrouter.com/start/modes#api--mode-availability-table).
