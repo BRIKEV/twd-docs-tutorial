@@ -12,6 +12,10 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      # twd-cli starts the dev server (webServer in twd.config.json) with this
+      # environment. With CI set, the istanbul plugin needs it to instrument.
+      VITE_COVERAGE: 'true'
 
     steps:
       - name: Checkout repository
@@ -32,13 +36,7 @@ jobs:
           nohup npm run serve > json-server.log 2>&1 &
           npx wait-on http://localhost:3001/todos
 
-      - name: Start Vite dev server
-        run: |
-          nohup npm run dev:ci > vite.log 2>&1 &
-          npx wait-on http://localhost:5173
-        env:
-          CI: true
-
+      # Starts and stops the dev server too: see webServer in twd.config.json.
       - name: Run TWD tests
         uses: BRIKEV/twd-cli/.github/actions/run@main
         with:
