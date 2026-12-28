@@ -5,7 +5,6 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 // add plugin for code coverage
 import istanbul from 'vite-plugin-istanbul';
-import { twdRemote } from 'twd-relay/vite';
 import { twd } from 'twd-js/vite-plugin';
 import { twdSnapshot } from 'twd-js/vite-plugin';
 
@@ -25,8 +24,7 @@ export default defineConfig({
       extension: ['.ts', '.tsx'],
       requireEnv: process.env.CI ? true : false,
     }),
-    twdRemote(),
-    // debug: true para poder decidir el veredicto desde el sidebar/relay.
+    // debug: true para poder decidir el veredicto desde el sidebar.
     // Por defecto está off: el veredicto lo da twd-cli.
     twdSnapshot({ debug: true }),
   ],
