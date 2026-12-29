@@ -1,4 +1,6 @@
 import { createBrowserRouter } from "react-router";
+import Layout from "./components/Layout";
+import LoadError from "./components/LoadError";
 import Helloworld from "./pages/Helloworld/Helloworld";
 import TodoList from "./pages/TodoList/TodoList";
 import QRScanner from "./pages/QRScanner/QRScanner";
@@ -8,18 +10,25 @@ import { todoActions } from "./pages/TodoList/action";
 
 const AppRoutes = createBrowserRouter([
   {
-    path: "/",
-    Component: Helloworld,
-  },
-  {
-    path: "/todos",
-    loader: loadTodos,
-    action: todoActions,
-    Component: TodoList,
-  },
-  {
-    path: "/qr-scanner",
-    Component: QRScanner,
+    Component: Layout,
+    HydrateFallback: () => null,
+    children: [
+      {
+        path: "/",
+        Component: Helloworld,
+      },
+      {
+        path: "/todos",
+        loader: loadTodos,
+        action: todoActions,
+        Component: TodoList,
+        ErrorBoundary: LoadError,
+      },
+      {
+        path: "/qr-scanner",
+        Component: QRScanner,
+      },
+    ],
   },
   {
     path: "/landing-a",

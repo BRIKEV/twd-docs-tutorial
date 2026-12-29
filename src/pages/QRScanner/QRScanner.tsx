@@ -23,10 +23,10 @@ export default function QRScanner() {
   };
 
   return (
-    <div className="container mx-auto p-8 max-w-4xl">
-      <h1 className="text-3xl font-bold mb-8">QR Code Scanner</h1>
+    <div>
+      <h1 className="mb-8 text-3xl font-bold tracking-tight">QR Code Scanner</h1>
       
-      <div className="space-y-8">
+      <div className="grid items-start gap-6 lg:grid-cols-2">
         {/* QR Scanner */}
         <Card>
           <CardHeader>
@@ -65,7 +65,7 @@ export default function QRScanner() {
                 <div className="flex justify-end">
                   <button
                     onClick={clearCodes}
-                    className="text-sm text-primary hover:underline"
+                    className="text-sm text-brand hover:underline"
                   >
                     Clear all
                   </button>
