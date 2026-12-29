@@ -32,4 +32,13 @@ describe("Hello World Page", () => {
 
     twd.should(await screenDom.findByText("Count is 0"), 'be.visible');
   });
+
+  it("should add a note", async () => {
+    await twd.visit("/");
+    await userEvent.type(await screenDom.findByLabelText("Note"), "Buy oat milk");
+    await userEvent.click(await screenDom.findByRole("button", { name: "Add note" }));
+
+    twd.should(await screenDom.findByText("Buy oat milk", { selector: "li" }), 'be.visible');
+  });
 });
+

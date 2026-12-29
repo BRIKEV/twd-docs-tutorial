@@ -21,6 +21,16 @@
                 }
               }
             }
+          },
+          "500": {
+            "description": "The server failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         }
       },
@@ -37,12 +47,22 @@
           }
         },
         "responses": {
-          "200": {
+          "201": {
             "description": "Created todo",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Todo"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "The server failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
                 }
               }
             }
@@ -64,8 +84,28 @@
           }
         ],
         "responses": {
-          "204": {
-            "description": "Todo deleted"
+          "200": {
+            "description": "Todo deleted. JSON Server answers with an empty object",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Empty"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no todo with that id"
+          },
+          "500": {
+            "description": "The server failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         }
       }
@@ -75,7 +115,12 @@
     "schemas": {
       "Todo": {
         "type": "object",
-        "required": ["id", "title", "description", "date"],
+        "required": [
+          "id",
+          "title",
+          "description",
+          "date"
+        ],
         "properties": {
           "id": {
             "type": "string"
@@ -87,13 +132,18 @@
             "type": "string"
           },
           "date": {
-            "type": "string"
+            "type": "string",
+            "format": "date"
           }
         }
       },
       "NewTodo": {
         "type": "object",
-        "required": ["title", "description", "date"],
+        "required": [
+          "title",
+          "description",
+          "date"
+        ],
         "properties": {
           "title": {
             "type": "string"
@@ -102,9 +152,25 @@
             "type": "string"
           },
           "date": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "properties": {
+          "message": {
             "type": "string"
           }
         }
+      },
+      "Empty": {
+        "type": "object",
+        "additionalProperties": false
       }
     }
   }
