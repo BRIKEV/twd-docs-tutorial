@@ -5,8 +5,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 // add plugin for code coverage
 import istanbul from 'vite-plugin-istanbul';
-import { twd } from 'twd-js/vite-plugin';
-import { twdSnapshot } from 'twd-js/vite-plugin';
+import { twd, twdSnapshot } from 'twd-js/vite-plugin';
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -15,7 +14,8 @@ export default defineConfig({
     tailwindcss(),
     twd({
       testFilePattern: '/**/*.twd.test.{ts,tsx}',
-      search: true,
+      search: true, // filter box
+      pace: true, // speed selector
     }),
     // configure istanbul plugin
     istanbul({
@@ -24,18 +24,18 @@ export default defineConfig({
       extension: ['.ts', '.tsx'],
       requireEnv: process.env.CI ? true : false,
     }),
-    // debug: true para poder decidir el veredicto desde el sidebar.
-    // Por defecto está off: el veredicto lo da twd-cli.
+    // debug lets the sidebar run layout snapshots too, to look at a failure.
+    // It is off by default, because the verdict comes from twd-cli.
     twdSnapshot({ debug: true }),
   ],
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src"),
+      "@": path.resolve(import.meta.dirname, "./src"),
     },
   },
   server: {
     watch: {
-      ignored: ["**/data/data.json", "**data/routes.json"],
+      ignored: ["**/data/data.json", "**/data/routes.json", "**/.twd/**"],
     },
   },
 })
