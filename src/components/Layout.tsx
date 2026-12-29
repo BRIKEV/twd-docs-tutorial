@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 const LINKS = [
   { to: "/", label: "Home" },
   { to: "/todos", label: "Todos" },
+  { to: "/planner", label: "Planner" },
   { to: "/qr-scanner", label: "QR scanner" },
 ];
 
