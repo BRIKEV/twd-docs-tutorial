@@ -1,6 +1,8 @@
 {
   "url": "http://localhost:5173",
-  "webServer": { "command": "npm run dev -- --strictPort" },
+  "webServer": {
+    "command": "npm run dev -- --strictPort"
+  },
   "coverage": true,
   "contracts": [
     {
@@ -9,5 +11,13 @@
       "mode": "error",
       "strict": true
     }
-  ]
+  ],
+  "record": {
+    "viewport": {
+      "width": 1280,
+      "height": 760
+    },
+    "pace": 700,
+    "postRoll": 1500
+  }
 }

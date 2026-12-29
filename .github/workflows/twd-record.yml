@@ -43,12 +43,6 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # json-server first: the app's axios client talks to it on port 3001.
-      - name: Start mock API
-        run: |
-          nohup npm run serve > json-server.log 2>&1 &
-          npx wait-on http://localhost:3001/todos
-
       # Starts and stops the dev server too: see webServer in twd.config.json.
       - name: Record the tests this branch added
         id: rec
