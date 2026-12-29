@@ -54,6 +54,7 @@ Tests live in `src/twd-tests/*.twd.test.{ts,tsx}`, with JSON mocks in `src/twd-t
 ```typescript
 await twd.visit("/");
 await twd.visit("/todos");
+await twd.visit("/planner");
 await twd.visit("/qr-scanner");
 ```
 

@@ -2,7 +2,7 @@
 
 A small app built with React 19 and [React Router](https://reactrouter.com/) v7 in [data mode](https://reactrouter.com/start/modes), and tested with [TWD (Test While Developing)](https://twd.dev/). Use it to see what TWD gives you, one step at a time.
 
-![TWD sidebar at work on a React Router data mode app: a test fills in the new todo form, the loader brings the updated list, and then every test runs](docs/twd-sidebar.gif)
+![TWD sidebar at work on a React Router data mode app: a test plans a weekly todo, its next dates appear in a preview table, and then every test runs](docs/twd-sidebar.gif)
 
 Those are real tests, clicking through the real pages in the browser. No backend is running: TWD mocks every request.
 
@@ -109,6 +109,23 @@ Four details to know:
 - **After a failed action, it does not.** The action in [`src/pages/TodoList/action.ts`](src/pages/TodoList/action.ts) returns `data(..., { status: 500 })` when the API fails. The page stays, the form keeps its values, and `twd.getRequestCount("getTodoList")` is still 1.
 - **Every visit starts fresh.** `twd.visit` to the same path unmounts the page first, so the state is new and the loader runs again. There is no cache to reset between tests.
 - **A retry after a failed loader is a navigation.** The **Try again** button in [`LoadError.tsx`](src/components/LoadError.tsx) calls `navigate(".", { replace: true })`. With `useRevalidator`, the error sometimes stayed on the page when the answer was very fast. Repeating the tests with a slow CPU, as in [step 5](#5-run-them-headlessly), is what showed it.
+
+The planner, at `/planner`, puts all of this in one form. Its fields depend on the frequency, a table previews the next dates, and a plan that could not be saved stays in the form:
+
+![Recurring todo form in a React Router app during a TWD test: three weekdays and a start date are chosen, six dates appear and the plan is saved](docs/planner.gif)
+
+Its test checks the dates without mocking the clock, because the preview starts from the date typed in the form:
+
+```ts
+await fillGymPlan(); // Monday, Wednesday and Friday, from 5 January 2027
+
+// 5 January is a Tuesday, so the first date is the day after
+expect(await previewFrom("6 Jan 2027")).to.deep.equal([
+  "6 Jan 2027", "8 Jan 2027", "11 Jan 2027", "13 Jan 2027", "15 Jan 2027", "18 Jan 2027",
+]);
+```
+
+See all of them in [`planner.twd.test.ts`](src/twd-tests/planner.twd.test.ts).
 
 If your app uses framework mode, loaders run on the server and the tests are different. See [twd-react-router](https://github.com/BRIKEV/twd-react-router).
 
@@ -256,6 +273,7 @@ data/                    # JSON Server data
 src/
 ├── api/                 # API client
 ├── components/          # Layout, load error and shadcn/ui components
+├── lib/                 # Dates of a recurring todo, and a class name helper
 ├── pages/               # One folder per page, with its loader and action
 ├── AppRoutes.tsx        # Route table
 ├── index.css            # Styles

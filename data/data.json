@@ -12,5 +12,30 @@
       "description": "Create a todo list application to demonstrate TWD features",
       "date": "2024-12-25"
     }
+  ],
+  "recurring-todos": [
+    {
+      "id": "1",
+      "title": "Water the plants",
+      "frequency": "weekly",
+      "interval": 1,
+      "weekdays": [
+        1,
+        4
+      ],
+      "monthDay": null,
+      "startDate": "2027-01-04",
+      "endDate": null
+    },
+    {
+      "id": "2",
+      "title": "Pay the rent",
+      "frequency": "monthly",
+      "interval": 1,
+      "weekdays": [],
+      "monthDay": 1,
+      "startDate": "2027-01-01",
+      "endDate": "2027-12-31"
+    }
   ]
 }
